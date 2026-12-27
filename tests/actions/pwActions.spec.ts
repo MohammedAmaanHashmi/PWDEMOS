@@ -5,14 +5,18 @@ test("Text input Actions", async ({ page }) => {
 
     await page.goto("https://testautomationpractice.blogspot.com/");
     // const textBox: Locator = page.getByRole('textbox', { name: 'Enter Name' });
+
     const textBox: Locator = page.locator('#name');
+
     await expect(textBox).toBeVisible();
     await expect(textBox).toBeEnabled();
+
     const maxlength: string | null = await textBox.getAttribute('maxlength');  //Returns value of maxlength attribute of the element
     expect(maxlength).toBe("15");
     await textBox.fill("John canedy");
     //console.log("text content of the first name:", await textBox.textContent()); //returns empty
-    const enterValue: string = await textBox.inputValue();
+    
+    const enterValue:string = await textBox.inputValue();
     console.log("text content of the first name:", enterValue); //returns the input value of the textbox
     expect(enterValue).toBe("John canedy");
 

@@ -2,7 +2,9 @@ import { test, expect, Locator } from "@playwright/test";
 
 test("xpath demo in playwright", async ({ page }) => {
 
-    await page.goto("https://demowebshop.tricentis.com/");
+   // await page.goto("https://demowebshop.tricentis.com/");
+
+    await page.goto("https://www.naukri.com/mnjuser/homepage");
 
     //1. Absolute xpath - logo
     const absoluteLogo: Locator = page.locator("//html[1]/body[1]/div[4]/div[1]/div[1]/div[1]/a[1]/img[1]");
@@ -55,7 +57,7 @@ test("xpath demo in playwright", async ({ page }) => {
 
     console.log("Text content of position element", await positionItem.textContent());
 
-
+    //testing
 
 
 
